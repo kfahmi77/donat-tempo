@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   CheckCircle,
   Minus,
@@ -13,6 +13,11 @@ import {
   X,
 } from "@phosphor-icons/react";
 import { toast } from "sonner";
+import {
+  DOUGH_SPRING,
+  POP_SPRING,
+  TAB_SPRING,
+} from "@/components/motion-primitives";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/cart-context";
 import {
@@ -25,7 +30,6 @@ import { cn } from "cn";
 
 export function BoxBuilderSection() {
   const { addCustomBox, setCartOpen } = useCart();
-  const reduceMotion = useReducedMotion();
 
   const [boxId, setBoxId] = useState<"box-6" | "box-12">("box-6");
   const [slots, setSlots] = useState<string[]>([]);
@@ -34,6 +38,7 @@ export function BoxBuilderSection() {
   const filledCount = slots.length;
   const remainingCount = config.size - filledCount;
   const isComplete = filledCount === config.size;
+  const fillRatio = filledCount / config.size;
 
   const counts = useMemo(() => {
     const map: Record<string, number> = {};
@@ -99,12 +104,15 @@ export function BoxBuilderSection() {
   };
 
   return (
-    <section
-      id="box-builder"
-      className="scroll-mt-20 py-20 md:py-28"
-    >
+    <section id="box-builder" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-xl">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={DOUGH_SPRING}
+          className="max-w-xl"
+        >
           <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
             Susun Kotak Pilihanmu
           </h2>
@@ -112,15 +120,21 @@ export function BoxBuilderSection() {
             Campur bebas 9 varian donat dalam satu kotak kemasan rapi. Lebih
             hemat hingga Rp35.000 dibanding beli satuan.
           </p>
-        </div>
+        </motion.div>
 
         <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           {/* Left Sticky Box Tray */}
-          <div className="rounded-2xl border border-border bg-card p-6 lg:sticky lg:top-24 lg:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={DOUGH_SPRING}
+            className="rounded-2xl border border-border bg-card p-6 lg:sticky lg:top-24 lg:col-span-5"
+          >
             <div
               role="group"
               aria-label="Pilih ukuran kotak"
-              className="grid grid-cols-2 gap-2.5 rounded-2xl bg-surface p-1.5"
+              className="grid grid-cols-2 gap-2 rounded-2xl bg-surface p-1.5"
             >
               {(["box-6", "box-12"] as const).map((id) => {
                 const option = BOX_CONFIGS[id];
@@ -132,16 +146,23 @@ export function BoxBuilderSection() {
                     onClick={() => handleBoxSizeChange(id)}
                     aria-pressed={active}
                     className={cn(
-                      "flex cursor-pointer flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition-all",
+                      "relative flex cursor-pointer flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition-colors",
                       active
-                        ? "bg-card text-foreground shadow-xs ring-1 ring-border"
+                        ? "text-foreground"
                         : "text-muted-foreground hover:text-foreground"
                     )}
                   >
-                    <span className="font-display text-sm font-semibold">
+                    {active && (
+                      <motion.span
+                        layoutId="box-size-pill"
+                        transition={TAB_SPRING}
+                        className="absolute inset-0 rounded-xl bg-card shadow-xs ring-1 ring-border"
+                      />
+                    )}
+                    <span className="relative z-10 font-display text-sm font-semibold">
                       {option.label}
                     </span>
-                    <span className="mt-0.5 font-mono text-xs font-medium text-primary-text tabular-nums">
+                    <span className="relative z-10 mt-0.5 font-mono text-xs font-medium text-primary-text tabular-nums">
                       {formatIDR(option.price)}
                     </span>
                   </button>
@@ -157,9 +178,15 @@ export function BoxBuilderSection() {
                   aria-hidden="true"
                   className="text-primary-text"
                 />
-                <span className="font-mono text-sm font-semibold text-foreground tabular-nums">
+                <motion.span
+                  key={`${boxId}-${filledCount}`}
+                  initial={{ scale: 1.18 }}
+                  animate={{ scale: 1 }}
+                  transition={POP_SPRING}
+                  className="font-mono text-sm font-semibold text-foreground tabular-nums"
+                >
                   {filledCount} dari {config.size} terisi
-                </span>
+                </motion.span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -185,6 +212,19 @@ export function BoxBuilderSection() {
                   </Button>
                 )}
               </div>
+            </div>
+
+            {/* Smooth doughy fill bar */}
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface">
+              <motion.div
+                initial={false}
+                animate={{ scaleX: fillRatio }}
+                transition={DOUGH_SPRING}
+                className={cn(
+                  "h-full w-full origin-left rounded-full transition-colors",
+                  isComplete ? "bg-gold" : "bg-primary"
+                )}
+              />
             </div>
 
             <div
@@ -213,14 +253,12 @@ export function BoxBuilderSection() {
                           key={`${donut.id}-${idx}`}
                           type="button"
                           onClick={() => handleRemoveSlotIndex(idx)}
-                          initial={reduceMotion ? false : { scale: 0.8, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          exit={reduceMotion ? undefined : { scale: 0.8, opacity: 0 }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 360,
-                            damping: 26,
-                          }}
+                          initial={{ scale: 0.45, rotate: -10, opacity: 0 }}
+                          animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                          exit={{ scale: 0.55, opacity: 0 }}
+                          whileHover={{ scale: 1.04 }}
+                          whileTap={{ scale: 0.92 }}
+                          transition={POP_SPRING}
                           aria-label={`Hapus ${donut.name} dari slot ${idx + 1}`}
                           className="group relative h-full w-full cursor-pointer"
                         >
@@ -267,38 +305,53 @@ export function BoxBuilderSection() {
                 </div>
               )}
 
-              <Button
-                type="button"
-                size="lg"
-                disabled={!isComplete}
-                onClick={handleSubmitBox}
-                className="mt-2 w-full"
+              <motion.div
+                key={isComplete ? "ready" : "pending"}
+                initial={isComplete ? { scale: 0.94 } : false}
+                animate={isComplete ? { scale: [1, 1.03, 1] } : { scale: 1 }}
+                transition={POP_SPRING}
               >
-                {isComplete ? (
-                  <>
-                    <CheckCircle size={18} weight="fill" aria-hidden="true" />
-                    <span>Masukkan Kotak ke Keranjang</span>
-                  </>
-                ) : (
-                  <span>Pilih {remainingCount} Donat Lagi</span>
-                )}
-              </Button>
+                <Button
+                  type="button"
+                  size="lg"
+                  disabled={!isComplete}
+                  onClick={handleSubmitBox}
+                  className="mt-2 w-full"
+                >
+                  {isComplete ? (
+                    <>
+                      <CheckCircle size={18} weight="fill" aria-hidden="true" />
+                      <span>Masukkan Kotak ke Keranjang</span>
+                    </>
+                  ) : (
+                    <span>Pilih {remainingCount} Donat Lagi</span>
+                  )}
+                </Button>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Flavor Picker Grid */}
           <div className="lg:col-span-7">
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              {DONUT_ITEMS.map((donut) => {
+              {DONUT_ITEMS.map((donut, idx) => {
                 const qty = counts[donut.id] ?? 0;
                 const boxFull = filledCount >= config.size;
 
                 return (
-                  <div
+                  <motion.div
                     key={donut.id}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      ...DOUGH_SPRING,
+                      delay: Math.min(idx * 0.03, 0.18),
+                    }}
+                    whileHover={{ y: -2 }}
                     className={cn(
                       "flex items-center gap-3.5 rounded-2xl border bg-card p-3 transition-colors",
-                      qty > 0 ? "border-primary/40" : "border-border"
+                      qty > 0 ? "border-primary/45" : "border-border"
                     )}
                   >
                     <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-surface">
@@ -340,19 +393,25 @@ export function BoxBuilderSection() {
                               type="button"
                               onClick={() => handleRemoveOneDonut(donut.id)}
                               aria-label={`Kurangi ${donut.name}`}
-                              className="inline-flex size-5.5 items-center justify-center rounded-full text-primary-text hover:bg-primary/15"
+                              className="inline-flex size-5.5 cursor-pointer items-center justify-center rounded-full text-primary-text hover:bg-primary/15"
                             >
                               <Minus size={12} weight="bold" aria-hidden="true" />
                             </button>
-                            <span className="w-6 text-center font-mono text-xs font-semibold text-primary-text tabular-nums">
+                            <motion.span
+                              key={qty}
+                              initial={{ scale: 1.35 }}
+                              animate={{ scale: 1 }}
+                              transition={POP_SPRING}
+                              className="w-6 text-center font-mono text-xs font-semibold text-primary-text tabular-nums"
+                            >
                               {qty}
-                            </span>
+                            </motion.span>
                             <button
                               type="button"
                               disabled={boxFull}
                               onClick={() => handleAddDonut(donut.id)}
                               aria-label={`Tambah ${donut.name}`}
-                              className="inline-flex size-5.5 items-center justify-center rounded-full text-primary-text hover:bg-primary/15 disabled:opacity-40"
+                              className="inline-flex size-5.5 cursor-pointer items-center justify-center rounded-full text-primary-text hover:bg-primary/15 disabled:opacity-40"
                             >
                               <Plus size={12} weight="bold" aria-hidden="true" />
                             </button>
@@ -360,7 +419,7 @@ export function BoxBuilderSection() {
                         )}
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

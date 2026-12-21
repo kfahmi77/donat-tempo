@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { motion } from "motion/react";
 import { Clock, MapPin, WhatsappLogo } from "@phosphor-icons/react";
+import { DOUGH_SPRING, POP_SPRING } from "@/components/motion-primitives";
 import {
   Accordion,
   AccordionContent,
@@ -28,7 +30,13 @@ export function OutletFaqSection() {
       className="scroll-mt-20 border-t border-border py-20 md:py-24"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="lg:col-span-5">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={DOUGH_SPRING}
+          className="lg:col-span-5"
+        >
           <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Kunjungi Dapur Cipete
           </h2>
@@ -73,10 +81,13 @@ export function OutletFaqSection() {
             </div>
 
             <div className="pt-2">
-              <a
+              <motion.a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                whileHover={{ scale: 1.03, y: -1 }}
+                whileTap={{ scale: 0.96 }}
+                transition={POP_SPRING}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "default" }),
                   "w-full sm:w-auto"
@@ -84,12 +95,18 @@ export function OutletFaqSection() {
               >
                 <WhatsappLogo size={18} weight="regular" aria-hidden="true" />
                 <span>Chat WhatsApp</span>
-              </a>
+              </motion.a>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="lg:col-span-7">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ ...DOUGH_SPRING, delay: 0.08 }}
+          className="lg:col-span-7"
+        >
           <h3 className="font-display text-xl font-bold text-foreground">
             Pertanyaan Umum
           </h3>
@@ -101,7 +118,7 @@ export function OutletFaqSection() {
               </AccordionItem>
             ))}
           </Accordion>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

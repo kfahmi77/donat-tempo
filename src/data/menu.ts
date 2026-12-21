@@ -45,8 +45,8 @@ export interface FaqItem {
   answer: string;
 }
 
-export const WHATSAPP_NUMBER = "6281284719280";
-export const OUTLET_ADDRESS = "Jl. Cipete Raya No. 48, Kebayoran Baru, Jakarta Selatan";
+export const WHATSAPP_NUMBER = "62895345860230";
+export const OUTLET_ADDRESS = "Jl. Syekh Mengger jati desa Dukuh";
 export const OUTLET_HOURS = "07:00 - 20:00 WIB";
 
 export function formatIDR(amount: number): string {

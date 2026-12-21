@@ -39,7 +39,7 @@ export function Footer() {
       </div>
 
       <div className="mx-auto max-w-7xl border-t border-cream/15 px-4 py-6 text-xs text-cream/70 sm:px-6 lg:px-8">
-        <p>© 2026 Donat Tempo Jakarta. Dapur brioche artisan.</p>
+        <p>© 2026 Donat Tempo Cirebon. Dapur brioche artisan.</p>
       </div>
     </footer>
   );

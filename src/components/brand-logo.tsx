@@ -1,5 +1,9 @@
+"use client";
+
 import React from "react";
+import { motion } from "motion/react";
 import { cn } from "cn";
+import { DOUGH_SPRING, SILKY_EASE } from "@/components/motion-primitives";
 
 interface BrandMedallionProps {
   className?: string;
@@ -80,16 +84,29 @@ export function TempoArcDivider({ className }: TempoArcDividerProps) {
         viewBox="0 0 160 26"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="text-gold"
+        className="text-gold overflow-visible"
       >
-        <path
+        <motion.path
           d="M8 4C34 22 126 22 152 4"
           stroke="currentColor"
-          strokeWidth="1.25"
+          strokeWidth="1.5"
           strokeLinecap="round"
-          strokeOpacity="0.65"
+          strokeOpacity="0.75"
+          initial={{ pathLength: 0, opacity: 0.3 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.85, ease: SILKY_EASE }}
         />
-        <circle cx="80" cy="18" r="3.5" fill="currentColor" />
+        <motion.circle
+          cx="80"
+          cy="18"
+          r="3.8"
+          fill="currentColor"
+          initial={{ scale: 0, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ ...DOUGH_SPRING, delay: 0.45 }}
+        />
       </svg>
     </div>
   );

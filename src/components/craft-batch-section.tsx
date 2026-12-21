@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { DOUGH_SPRING, SILKY_EASE } from "@/components/motion-primitives";
 import { BATCH_SCHEDULE } from "@/data/menu";
 import { cn } from "cn";
 
@@ -12,7 +13,6 @@ function parseMinutes(hhmm: string): number {
 }
 
 export function CraftBatchSection() {
-  const reduceMotion = useReducedMotion();
   const [nextBatchTime, setNextBatchTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -25,13 +25,16 @@ export function CraftBatchSection() {
   }, []);
 
   return (
-    <section
-      id="batch"
-      className="scroll-mt-20 py-20 md:py-28"
-    >
+    <section id="batch" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial intro paired with signature tempo pendulum */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={DOUGH_SPRING}
+          className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+        >
           <div className="max-w-xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
               Ritme Goreng Harian
@@ -53,13 +56,17 @@ export function CraftBatchSection() {
               viewBox="0 0 124 36"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="text-gold"
+              className="overflow-visible text-gold"
             >
-              <path
+              <motion.path
                 d="M12 6C30 28 94 28 112 6"
                 stroke="currentColor"
                 strokeWidth="1.5"
                 strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 0.9, ease: SILKY_EASE }}
               />
               <circle
                 cx="62"
@@ -72,16 +79,16 @@ export function CraftBatchSection() {
               empat batch harian
             </span>
           </div>
-        </div>
+        </motion.div>
 
         {/* Asymmetric editorial spread */}
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <motion.figure
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7"
+            transition={DOUGH_SPRING}
+            className="group lg:col-span-7"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
               <Image
@@ -89,7 +96,7 @@ export function CraftBatchSection() {
                 alt="Tangan pembuat roti membentuk adonan donat brioche fermentasi di meja kayu"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </div>
             <figcaption className="mt-3.5 text-sm leading-relaxed text-muted-foreground">
@@ -99,10 +106,10 @@ export function CraftBatchSection() {
           </motion.figure>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ ...DOUGH_SPRING, delay: 0.08 }}
             className="flex flex-col justify-between rounded-2xl bg-plum p-7 text-cream sm:p-8 lg:col-span-5"
           >
             <div>
@@ -115,11 +122,18 @@ export function CraftBatchSection() {
             </div>
 
             <div className="mt-7 divide-y divide-cream/15">
-              {BATCH_SCHEDULE.map((slot) => {
+              {BATCH_SCHEDULE.map((slot, idx) => {
                 const isNext = nextBatchTime === slot.time;
                 return (
-                  <div
+                  <motion.div
                     key={slot.time}
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      ...DOUGH_SPRING,
+                      delay: 0.1 + idx * 0.06,
+                    }}
                     className={cn(
                       "flex items-start gap-4 py-4 first:pt-0 last:pb-0",
                       isNext && "text-cream"
@@ -148,17 +162,17 @@ export function CraftBatchSection() {
                         {slot.note}
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
           </motion.div>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ ...DOUGH_SPRING, delay: 0.05 }}
             className="flex flex-col justify-center rounded-2xl border border-gold/55 border-t-[3px] border-t-gold bg-surface/80 p-7 sm:p-9 lg:col-span-5"
           >
             <span className="mb-3 font-mono text-[10px] font-semibold tracking-[0.2em] text-primary-text uppercase">
@@ -174,11 +188,11 @@ export function CraftBatchSection() {
           </motion.div>
 
           <motion.figure
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7"
+            transition={{ ...DOUGH_SPRING, delay: 0.1 }}
+            className="group lg:col-span-7"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
               <Image
@@ -186,7 +200,7 @@ export function CraftBatchSection() {
                 alt="Kotak kemasan donat putih matte berisi enam varian donat Donat Tempo"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </div>
             <figcaption className="mt-3.5 text-sm leading-relaxed text-muted-foreground">
