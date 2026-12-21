@@ -41,7 +41,7 @@ Di dashboard Cloudflare **Workers & Pages** → Worker → **Settings** → **Bu
 
 | Setting | Value |
 | --- | --- |
-| Build command | `npm run build` |
+| Build command | `bun run build` |
 | Deploy command | `npx wrangler deploy` |
 
 Jika nama Worker yang sudah ada berbeda, sesuaikan `name` di `wrangler.jsonc`.
@@ -55,7 +55,7 @@ Gunakan framework preset **Next.js (Static HTML Export)**:
 | Build command | `npx next build` |
 | Build output directory | `out` |
 
-`npm run build` menghasilkan folder `out/` yang siap di-deploy ke keduanya.
+`bun run build` menghasilkan folder `out/` yang siap di-deploy ke keduanya.
 
 ## Deploy on Vercel
 
