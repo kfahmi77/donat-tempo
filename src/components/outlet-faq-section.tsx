@@ -38,11 +38,11 @@ export function OutletFaqSection() {
           className="lg:col-span-5"
         >
           <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Kunjungi Dapur Cipete
+            Kunjungi Dapur Dukuh
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
             Tersedia layanan ambil langsung di konter serta pengiriman instan
-            ke seluruh area Jakarta dan sekitarnya.
+            ke seluruh area Cirebon dan sekitarnya.
           </p>
 
           <div className="mt-8 space-y-5 rounded-2xl border border-border bg-card p-6">
@@ -55,7 +55,7 @@ export function OutletFaqSection() {
               />
               <div>
                 <p className="text-sm font-semibold text-foreground">
-                  Outlet Cipete
+                  Outlet Dukuh
                 </p>
                 <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
                   {OUTLET_ADDRESS}

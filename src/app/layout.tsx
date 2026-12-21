@@ -29,9 +29,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Donat Tempo - Bakery Donat Brioche Artisan Jakarta",
+  title: "Donat Tempo - Bakery Donat Brioche Artisan Cirebon",
   description:
-    "Donat kentang dan brioche fermentasi 18 jam yang digoreng hangat setiap tiga jam di Cipete, Jakarta Selatan. Tersedia satuan dan kotak isi 6 atau 12.",
+    "Donat kentang dan brioche fermentasi 18 jam yang digoreng hangat setiap tiga jam di Dukuh, Cirebon. Tersedia satuan dan kotak isi 6 atau 12.",
 };
 
 export default function RootLayout({
